@@ -1,0 +1,31 @@
+{
+  "source_name": "UOB",
+  "source_url": "https://www.uobgroup.com/online-rates/foreign-exchange-rates-against-singapore-dollar.page",
+  "api_url": "https://www.uobgroup.com/data-api-rates/data-api/forex?dcr=/online-rates/data/foreign-exchange-rates-against-singapore-dollar",
+  "output_dir": "data",
+  "csv_file": "data/uob_fx_rates.csv",
+  "json_file": "data/uob_fx_rates.json",
+  "status_file": "data/status.json",
+  "errors_file": "data/errors.jsonl",
+  "log_file": "logs/uob_fx.log",
+  "alert_log_file": "logs/alerts.log",
+  "failed_pages_dir": "logs/failed_pages",
+  "request_timeout_seconds": 20,
+  "max_retries": 3,
+  "retry_backoff_seconds": 5,
+  "min_expected_currencies": 20,
+  "required_currencies": ["USD", "EUR", "JPY"],
+  "deduplicate_by_page_timestamp": true,
+  "alerts": {
+    "windows_toast_enabled": true,
+    "webhook_enabled": false,
+    "webhook_url_env": "ALERT_WEBHOOK_URL",
+    "email_enabled": false,
+    "smtp_host_env": "SMTP_HOST",
+    "smtp_port_env": "SMTP_PORT",
+    "smtp_user_env": "SMTP_USER",
+    "smtp_password_env": "SMTP_PASSWORD",
+    "email_from_env": "ALERT_EMAIL_FROM",
+    "email_to_env": "ALERT_EMAIL_TO"
+  }
+}
