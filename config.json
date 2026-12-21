@@ -16,6 +16,7 @@
   "min_expected_currencies": 20,
   "required_currencies": ["USD", "EUR", "JPY"],
   "deduplicate_by_page_timestamp": true,
+  "require_current_day_on_weekdays": true,
   "alerts": {
     "windows_toast_enabled": true,
     "webhook_enabled": false,

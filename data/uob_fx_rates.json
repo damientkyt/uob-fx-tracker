@@ -1,6 +1,12 @@
 [
   {
     "fetched_at": "2026-12-21T23:24:52+08:00",
+    "fetched_date": "2026-12-21",
+    "fetched_time": "23:24:52",
+    "fetched_timezone": "Asia/Singapore",
+    "page_date": "2026-12-21",
+    "page_time": "16:57:51",
+    "page_timezone": "Asia/Singapore",
     "page_timestamp": "Rates as at 21 December 2026 04:57:51 PM",
     "source_bank": "UOB",
     "source_url": "https://www.uobgroup.com/online-rates/foreign-exchange-rates-against-singapore-dollar.page",

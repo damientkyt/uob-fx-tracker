@@ -29,7 +29,7 @@ import time
 import urllib.error
 import urllib.request
 from dataclasses import dataclass, asdict
-from datetime import datetime, timedelta, timezone
+from datetime import date, datetime, timedelta, timezone
 from email.message import EmailMessage
 from html.parser import HTMLParser
 from pathlib import Path
@@ -39,7 +39,12 @@ from typing import Any, Callable
 SGT = timezone(timedelta(hours=8), name="Asia/Singapore")
 
 CSV_COLUMNS = [
-    "fetched_at",
+    "fetched_date",
+    "fetched_time",
+    "fetched_timezone",
+    "page_date",
+    "page_time",
+    "page_timezone",
     "page_timestamp",
     "source_bank",
     "source_url",
@@ -301,6 +306,77 @@ def parse_uob_fx_html(raw_html: str, source_url: str, source_bank: str = "UOB") 
     )
 
 
+def split_page_timestamp(page_timestamp: str | None) -> tuple[str, str, str]:
+    """Split 'Rates as at 21 December 2026 04:57:51 PM' into (date, time, timezone)."""
+    if not page_timestamp:
+        return "", "", ""
+    page_dt = parse_page_timestamp_date(page_timestamp)
+    date_str = page_dt.isoformat() if page_dt else ""
+
+    time_str = ""
+    time_match = re.search(r"(\d{1,2}:\d{2}(?::\d{2})?\s*(?:AM|PM)?)", page_timestamp, flags=re.I)
+    if time_match:
+        raw_time = _normalize_ws(time_match.group(1)).upper()
+        for fmt in ("%I:%M:%S %p", "%I:%M %p", "%H:%M:%S", "%H:%M"):
+            try:
+                time_str = datetime.strptime(raw_time, fmt).strftime("%H:%M:%S")
+                break
+            except ValueError:
+                continue
+
+    return date_str, time_str, "Asia/Singapore" if (date_str or time_str) else ""
+
+
+def split_fetched_timestamp(fetched_at: str) -> tuple[str, str, str]:
+    """Split an ISO-8601 fetched_at string into (date, time, timezone)."""
+    try:
+        dt = datetime.fromisoformat(fetched_at).astimezone(SGT)
+        return dt.strftime("%Y-%m-%d"), dt.strftime("%H:%M:%S"), "Asia/Singapore"
+    except ValueError:
+        return "", "", ""
+
+
+def parse_page_timestamp_date(page_timestamp: str | None) -> date | None:
+    """Extract calendar date from strings like 'Rates as at 21 December 2026 04:57:51 PM'."""
+    if not page_timestamp:
+        return None
+    match = re.search(r"(\d{1,2}\s+[A-Za-z]+\s+\d{4})", page_timestamp)
+    if not match:
+        return None
+    raw_date = _normalize_ws(match.group(1))
+    for fmt in ("%d %B %Y", "%d %b %Y"):
+        try:
+            return datetime.strptime(raw_date, fmt).date()
+        except ValueError:
+            continue
+    return None
+
+
+def validate_freshness(
+    result: ExtractionResult,
+    now_sgt: datetime | None = None,
+    require_current_day_on_weekdays: bool = True,
+) -> None:
+    """Raise ExtractionError on weekdays (Mon-Fri) if UOB's timestamp is not today (SGT)."""
+    if not require_current_day_on_weekdays:
+        return
+    current = now_sgt.astimezone(SGT) if now_sgt else datetime.now(SGT)
+    if current.weekday() >= 5:
+        # Saturday (5) or Sunday (6): banks typically retain Friday's board rate.
+        return
+    page_date = parse_page_timestamp_date(result.page_timestamp)
+    if page_date is None:
+        raise ExtractionError(
+            f"Stale/unparseable rate timestamp: got {result.page_timestamp!r}, "
+            f"expected date {current.date().isoformat()} (Asia/Singapore)."
+        )
+    if page_date != current.date():
+        raise ExtractionError(
+            f"Stale rates detected: UOB timestamp is '{result.page_timestamp}' "
+            f"({page_date.isoformat()}), expected today {current.date().isoformat()} (Asia/Singapore)."
+        )
+
+
 def validate_result(
     result: ExtractionResult,
     min_expected_currencies: int = 20,
@@ -421,8 +497,16 @@ def persist_result(
         return False, len(result.rates)
 
     # Atomic JSON write
+    fetched_date, fetched_time, fetched_tz = split_fetched_timestamp(result.fetched_at)
+    page_date, page_time, page_tz = split_page_timestamp(result.page_timestamp)
     record = {
         "fetched_at": result.fetched_at,
+        "fetched_date": fetched_date,
+        "fetched_time": fetched_time,
+        "fetched_timezone": fetched_tz,
+        "page_date": page_date,
+        "page_time": page_time,
+        "page_timezone": page_tz,
         "page_timestamp": result.page_timestamp,
         "source_bank": result.source_bank,
         "source_url": result.source_url,
@@ -449,7 +533,12 @@ def persist_result(
     for rate in result.rates:
         writer.writerow(
             {
-                "fetched_at": result.fetched_at,
+                "fetched_date": fetched_date,
+                "fetched_time": fetched_time,
+                "fetched_timezone": fetched_tz,
+                "page_date": page_date,
+                "page_time": page_time,
+                "page_timezone": page_tz,
                 "page_timestamp": result.page_timestamp or "",
                 "source_bank": result.source_bank,
                 "source_url": result.source_url,
@@ -643,6 +732,7 @@ def run_once(
     input_html: Path | None = None,
     input_json: Path | None = None,
     test_alert: bool = False,
+    now_sgt: datetime | None = None,
 ) -> int:
     base_dir = config_path.resolve().parent
     cfg = load_config(config_path)
@@ -704,6 +794,11 @@ def run_once(
                 result,
                 min_expected_currencies=int(cfg.get("min_expected_currencies", 20)),
                 required_currencies=cfg.get("required_currencies", ["USD", "EUR", "JPY"]),
+            )
+            validate_freshness(
+                result,
+                now_sgt=now_sgt,
+                require_current_day_on_weekdays=bool(cfg.get("require_current_day_on_weekdays", True)),
             )
 
             if dry_run:

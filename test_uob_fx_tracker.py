@@ -7,6 +7,7 @@ import csv
 import json
 import tempfile
 import unittest
+from datetime import datetime
 from pathlib import Path
 from unittest import mock
 
@@ -91,10 +92,17 @@ class TestUobFxTracker(unittest.TestCase):
             self.assertEqual(len(rows), 3)
             self.assertEqual(rows[2]["code"], "JPY")
             self.assertEqual(rows[2]["unit"], "100")
+            self.assertEqual(rows[2]["page_date"], "2026-12-21")
+            self.assertEqual(rows[2]["page_time"], "16:57:51")
+            self.assertEqual(rows[2]["page_timezone"], "Asia/Singapore")
+            self.assertEqual(rows[2]["fetched_timezone"], "Asia/Singapore")
 
             data = json.loads(json_path.read_text(encoding="utf-8"))
             self.assertEqual(len(data), 1)
             self.assertEqual(data[0]["currency_count"], 3)
+            self.assertEqual(data[0]["page_date"], "2026-12-21")
+            self.assertEqual(data[0]["page_time"], "16:57:51")
+            self.assertEqual(data[0]["page_timezone"], "Asia/Singapore")
 
     def test_failure_preserves_history_and_sends_alert(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
@@ -121,8 +129,14 @@ class TestUobFxTracker(unittest.TestCase):
             bad_html = root / "bad.html"
             bad_html.write_text(EMPTY_HTML, encoding="utf-8")
 
-            self.assertEqual(tracker.run_once(cfg_path, input_html=good_html), 0)
-            self.assertEqual(tracker.run_once(cfg_path, input_html=bad_html), 1)
+            self.assertEqual(
+                tracker.run_once(cfg_path, input_html=good_html, now_sgt=datetime(2026, 12, 21, 12, 0, tzinfo=tracker.SGT)),
+                0,
+            )
+            self.assertEqual(
+                tracker.run_once(cfg_path, input_html=bad_html, now_sgt=datetime(2026, 12, 21, 12, 0, tzinfo=tracker.SGT)),
+                1,
+            )
 
             # Historical JSON still intact
             stored = json.loads((root / "data/rates.json").read_text(encoding="utf-8"))
@@ -201,6 +215,22 @@ class TestUobFxTracker(unittest.TestCase):
         self.assertAlmostEqual(result.rates[0].selling_tt_od, 1.3147)
         self.assertIsNone(result.rates[1].buying_tt)
         self.assertIsNone(result.rates[1].buying_od)
+
+    def test_validate_freshness_weekday_vs_weekend(self) -> None:
+        result = tracker.parse_uob_fx_html(SAMPLE_UOB_HTML, source_url="https://example.com")
+        # Same weekday (Mon 21 Dec 2026) -> OK
+        tracker.validate_freshness(result, now_sgt=datetime(2026, 12, 21, 12, 0, tzinfo=tracker.SGT))
+        # Next weekday (Tue 22 Dec 2026) with Mon 21 Dec rates -> raises stale error
+        with self.assertRaises(tracker.ExtractionError):
+            tracker.validate_freshness(result, now_sgt=datetime(2026, 12, 22, 12, 0, tzinfo=tracker.SGT))
+        # Weekend (Sat 26 Dec 2026) with older rates -> allowed
+        tracker.validate_freshness(result, now_sgt=datetime(2026, 12, 26, 12, 0, tzinfo=tracker.SGT))
+        # Disabled flag -> allowed even on weekday
+        tracker.validate_freshness(
+            result,
+            now_sgt=datetime(2026, 12, 22, 12, 0, tzinfo=tracker.SGT),
+            require_current_day_on_weekdays=False,
+        )
 
 
 if __name__ == "__main__":
