@@ -1,0 +1,70 @@
+name: Daily UOB FX Rates
+
+on:
+  schedule:
+    # 04:00 UTC = 12:00 PM Asia/Singapore (SGT is permanently UTC+8)
+    - cron: '0 4 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-uob-fx
+  cancel-in-progress: false
+
+jobs:
+  fetch-uob-fx:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run UOB FX tracker
+        id: tracker
+        env:
+          ALERT_WEBHOOK_URL: ${{ secrets.ALERT_WEBHOOK_URL }}
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          ALERT_EMAIL_FROM: ${{ secrets.ALERT_EMAIL_FROM }}
+          ALERT_EMAIL_TO: ${{ secrets.ALERT_EMAIL_TO }}
+        run: python uob_fx_tracker.py
+
+      - name: Upload debug artifacts on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: uob-fx-failure-debug-${{ github.run_id }}
+          path: |
+            logs/failed_pages/
+            logs/uob_fx.log
+            logs/alerts.log
+            data/status.json
+          if-no-files-found: ignore
+          retention-days: 30
+
+      - name: Commit updated data and status
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/uob_fx_rates.csv data/uob_fx_rates.json data/status.json data/errors.jsonl logs/alerts.log || true
+          if ! git diff --cached --quiet; then
+            if [ "${{ steps.tracker.outcome }}" = "success" ]; then
+              git commit -m "chore: update UOB FX rates ($(TZ=Asia/Singapore date +%Y-%m-%d))"
+            else
+              git commit -m "chore: record UOB FX extraction failure ($(TZ=Asia/Singapore date +%Y-%m-%d))"
+            fi
+            git push
+          else
+            echo "No changes to commit."
+          fi
