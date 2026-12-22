@@ -52,14 +52,3 @@ python uob_fx_tracker.py --dry-run
 python -m unittest test_uob_fx_tracker.py
 ```
 
-## Daily Scheduling at 12:00 PM (Asia/Singapore)
-
-### Option A: Windows Task Scheduler (works even when Antigravity is closed)
-
-```powershell
-.\setup_windows_task.ps1 -Time "12:00"
-```
-
-### Option B: Antigravity Scheduled Automation
-
-Enable **Daily UOB FX Rates** in the Automations dashboard (configured for `CRON_TZ=Asia/Singapore 0 12 * * *`).
