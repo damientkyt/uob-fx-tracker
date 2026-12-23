@@ -1,10 +1,10 @@
 {
-  "last_run_at": "2026-12-22T19:03:22+08:00",
+  "last_run_at": "2026-12-23T16:31:59+08:00",
   "status": "ok",
-  "message": "Saved 32 currencies (page_timestamp=Rates as at 22 December 2026 05:20:33 PM)",
+  "message": "Saved 32 currencies (page_timestamp=Rates as at 23 December 2026 04:21:18 PM)",
   "source_url": "https://www.uobgroup.com/online-rates/foreign-exchange-rates-against-singapore-dollar.page",
   "consecutive_failures": 0,
-  "last_success_at": "2026-12-22T19:03:22+08:00",
-  "last_page_timestamp": "Rates as at 22 December 2026 05:20:33 PM",
+  "last_success_at": "2026-12-23T16:31:59+08:00",
+  "last_page_timestamp": "Rates as at 23 December 2026 04:21:18 PM",
   "last_currency_count": 32
 }

@@ -540,5 +540,276 @@
         "buying_od": null
       }
     ]
+  },
+  {
+    "fetched_at": "2026-12-23T16:31:59+08:00",
+    "fetched_date": "2026-12-23",
+    "fetched_time": "16:31:59",
+    "fetched_timezone": "Asia/Singapore",
+    "page_date": "2026-12-23",
+    "page_time": "16:21:18",
+    "page_timezone": "Asia/Singapore",
+    "page_timestamp": "Rates as at 23 December 2026 04:21:18 PM",
+    "source_bank": "UOB",
+    "source_url": "https://www.uobgroup.com/online-rates/foreign-exchange-rates-against-singapore-dollar.page",
+    "currency_count": 32,
+    "rates": [
+      {
+        "code": "AUD",
+        "foreign_currency": "AUSTRALIAN DOLLAR",
+        "unit": 1,
+        "selling_tt_od": 0.8603,
+        "buying_tt": 0.8293,
+        "buying_od": 0.8258
+      },
+      {
+        "code": "BND",
+        "foreign_currency": "BRUNEIAN DOLLAR",
+        "unit": 1,
+        "selling_tt_od": 1.0,
+        "buying_tt": 1.0,
+        "buying_od": null
+      },
+      {
+        "code": "CAD",
+        "foreign_currency": "CANADIAN DOLLAR",
+        "unit": 1,
+        "selling_tt_od": 0.916,
+        "buying_tt": 0.896,
+        "buying_od": 0.888
+      },
+      {
+        "code": "EUR",
+        "foreign_currency": "EURO",
+        "unit": 1,
+        "selling_tt_od": 1.4087,
+        "buying_tt": 1.3707,
+        "buying_od": 1.3677
+      },
+      {
+        "code": "GBP",
+        "foreign_currency": "BRITISH POUND",
+        "unit": 1,
+        "selling_tt_od": 1.6841,
+        "buying_tt": 1.6391,
+        "buying_od": 1.6311
+      },
+      {
+        "code": "KWD",
+        "foreign_currency": "KUWAIT DINAR",
+        "unit": 1,
+        "selling_tt_od": 4.2392,
+        "buying_tt": null,
+        "buying_od": null
+      },
+      {
+        "code": "NZD",
+        "foreign_currency": "NEW ZEALAND DOLLAR",
+        "unit": 1,
+        "selling_tt_od": 0.7084,
+        "buying_tt": 0.6884,
+        "buying_od": 0.6794
+      },
+      {
+        "code": "USD",
+        "foreign_currency": "US DOLLAR",
+        "unit": 1,
+        "selling_tt_od": 1.3141,
+        "buying_tt": 1.2901,
+        "buying_od": 1.2866
+      },
+      {
+        "code": "ZAR",
+        "foreign_currency": "SOUTH AFRICAN RAND",
+        "unit": 1,
+        "selling_tt_od": 0.075,
+        "buying_tt": 0.071,
+        "buying_od": null
+      },
+      {
+        "code": "AED",
+        "foreign_currency": "UAE DIRHAM",
+        "unit": 100,
+        "selling_tt_od": 36.3,
+        "buying_tt": 34.6,
+        "buying_od": null
+      },
+      {
+        "code": "AOA",
+        "foreign_currency": "ANGOLA KWANZA",
+        "unit": 100,
+        "selling_tt_od": 0.1465,
+        "buying_tt": null,
+        "buying_od": null
+      },
+      {
+        "code": "BDT",
+        "foreign_currency": "BANGLADESH TAKA",
+        "unit": 100,
+        "selling_tt_od": 1.07,
+        "buying_tt": null,
+        "buying_od": null
+      },
+      {
+        "code": "CHF",
+        "foreign_currency": "SWISS FRANC",
+        "unit": 100,
+        "selling_tt_od": 151.89,
+        "buying_tt": 148.59,
+        "buying_od": 148.34
+      },
+      {
+        "code": "CNH",
+        "foreign_currency": "CHINESE RENMINBI (OFFSHORE)",
+        "unit": 100,
+        "selling_tt_od": 19.64,
+        "buying_tt": 19.18,
+        "buying_od": null
+      },
+      {
+        "code": "DKK",
+        "foreign_currency": "DANISH KRONER",
+        "unit": 100,
+        "selling_tt_od": 18.94,
+        "buying_tt": 18.24,
+        "buying_od": null
+      },
+      {
+        "code": "EGP",
+        "foreign_currency": "EGYPTIAN POUND",
+        "unit": 100,
+        "selling_tt_od": 2.4875,
+        "buying_tt": null,
+        "buying_od": null
+      },
+      {
+        "code": "HKD",
+        "foreign_currency": "HONG KONG DOLLAR",
+        "unit": 100,
+        "selling_tt_od": 16.789,
+        "buying_tt": 16.431,
+        "buying_od": 16.375
+      },
+      {
+        "code": "INR",
+        "foreign_currency": "INDIAN RUPEE",
+        "unit": 100,
+        "selling_tt_od": 1.4398,
+        "buying_tt": null,
+        "buying_od": null
+      },
+      {
+        "code": "JPY",
+        "foreign_currency": "JAPANESE YEN",
+        "unit": 100,
+        "selling_tt_od": 0.822,
+        "buying_tt": 0.788,
+        "buying_od": 0.786
+      },
+      {
+        "code": "LKR",
+        "foreign_currency": "SRI LANKA RUPEE",
+        "unit": 100,
+        "selling_tt_od": 0.3972,
+        "buying_tt": null,
+        "buying_od": null
+      },
+      {
+        "code": "MXN",
+        "foreign_currency": "MEXICAN PESO",
+        "unit": 100,
+        "selling_tt_od": 6.5945,
+        "buying_tt": null,
+        "buying_od": null
+      },
+      {
+        "code": "MYR",
+        "foreign_currency": "MALAYSIAN RINGGIT",
+        "unit": 100,
+        "selling_tt_od": 31.6256,
+        "buying_tt": null,
+        "buying_od": null
+      },
+      {
+        "code": "NOK",
+        "foreign_currency": "NORWEGIAN KRONER",
+        "unit": 100,
+        "selling_tt_od": 13.28,
+        "buying_tt": 12.84,
+        "buying_od": 12.84
+      },
+      {
+        "code": "PHP",
+        "foreign_currency": "PHILIPPINES PESO",
+        "unit": 100,
+        "selling_tt_od": 2.0748,
+        "buying_tt": null,
+        "buying_od": null
+      },
+      {
+        "code": "PKR",
+        "foreign_currency": "PAKISTAN RUPEE",
+        "unit": 100,
+        "selling_tt_od": 0.4781,
+        "buying_tt": null,
+        "buying_od": null
+      },
+      {
+        "code": "SEK",
+        "foreign_currency": "SWEDISH KRONA",
+        "unit": 100,
+        "selling_tt_od": 12.58,
+        "buying_tt": 12.1,
+        "buying_od": null
+      },
+      {
+        "code": "THB",
+        "foreign_currency": "THAI BAHT",
+        "unit": 100,
+        "selling_tt_od": 3.92,
+        "buying_tt": 3.72,
+        "buying_od": null
+      },
+      {
+        "code": "TWD",
+        "foreign_currency": "NEW TAIWAN DOLLAR",
+        "unit": 100,
+        "selling_tt_od": 4.0208,
+        "buying_tt": null,
+        "buying_od": null
+      },
+      {
+        "code": "XAF",
+        "foreign_currency": "CFA FRANC BEAC",
+        "unit": 100,
+        "selling_tt_od": 0.2183,
+        "buying_tt": null,
+        "buying_od": null
+      },
+      {
+        "code": "XOF",
+        "foreign_currency": "CFA FRANC WEST",
+        "unit": 100,
+        "selling_tt_od": 0.2186,
+        "buying_tt": null,
+        "buying_od": null
+      },
+      {
+        "code": "KRW",
+        "foreign_currency": "KOREAN WON",
+        "unit": 1000,
+        "selling_tt_od": 0.989,
+        "buying_tt": null,
+        "buying_od": null
+      },
+      {
+        "code": "VND",
+        "foreign_currency": "VIETNAMESE DONG",
+        "unit": 1000,
+        "selling_tt_od": 0.0511,
+        "buying_tt": null,
+        "buying_od": null
+      }
+    ]
   }
 ]
