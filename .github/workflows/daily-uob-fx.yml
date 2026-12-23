@@ -3,6 +3,7 @@ name: Daily UOB FX Rates
 on:
   schedule:
     # Off the top of the hour to avoid GitHub cron congestion/drops
+    - cron: '17 2 * * *'   # 10:17 PM SGT  
     - cron: '17 4 * * *'   # 12:17 PM SGT
     - cron: '43 5 * * *'   # 1:43 PM SGT (backup if the first is dropped)
       # Temporary test: 06:12 UTC = 2:12 PM SGT
