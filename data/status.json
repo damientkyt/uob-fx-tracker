@@ -1,9 +1,9 @@
 {
-  "last_run_at": "2026-12-25T16:58:00+08:00",
+  "last_run_at": "2026-12-25T19:31:50+08:00",
   "status": "failed",
   "message": "Failed to fetch https://www.uobgroup.com/data-api-rates/data-api/forex?dcr=/online-rates/data/foreign-exchange-rates-against-singapore-dollar after 3 attempts. Last error: HTTP Error 403: Forbidden",
   "source_url": "https://www.uobgroup.com/online-rates/foreign-exchange-rates-against-singapore-dollar.page",
-  "consecutive_failures": 4,
+  "consecutive_failures": 5,
   "last_success_at": "2026-12-24T21:43:07+08:00",
   "last_page_timestamp": "Rates as at 24 December 2026 03:09:21 PM",
   "last_currency_count": 32
