@@ -945,7 +945,11 @@ def run_once(
                 f"Last success: {status_doc.get('last_success_at') or 'Never'}"
             )
             if snapshot_path:
-                alert_body += f"\nDebug snapshot: {snapshot_path}"
+                try:
+                    display_snapshot = snapshot_path.resolve().relative_to(base_dir).as_posix()
+                except ValueError:
+                    display_snapshot = snapshot_path.name
+                alert_body += f"\nDebug snapshot: {display_snapshot}"
             channels = send_alerts(
                 subject=f"[ALERT] FX Rate Extraction Failed ({source_bank})",
                 body=alert_body,
