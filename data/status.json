@@ -1,11 +1,11 @@
 {
-  "last_run_at": "2026-12-26T10:49:17+08:00",
+  "last_run_at": "2026-12-26T11:53:54+08:00",
   "status": "ok",
   "message": "Skipped duplicate snapshot from Maybank (Effective Date: 26 December 2026); already recorded.",
   "source_bank": "Maybank",
   "source_url": "https://sslsecure.maybank.com.sg/cgi-bin/mbs/JSPscripts/mbb_rates/fx_rate.jsp",
   "consecutive_failures": 0,
-  "last_success_at": "2026-12-26T10:49:17+08:00",
+  "last_success_at": "2026-12-26T11:53:54+08:00",
   "last_page_timestamp": "Effective Date: 26 December 2026",
   "last_currency_count": 13
 }
