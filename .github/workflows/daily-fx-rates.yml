@@ -1,0 +1,69 @@
+name: Daily FX Rates
+
+on:
+  # Triggered externally via cron-job.org (GitHub Actions workflow_dispatch API)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-fx-rates
+  cancel-in-progress: false
+
+jobs:
+  fetch-fx-rates:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run FX tracker
+        id: tracker
+        env:
+          ALERT_WEBHOOK_URL: ${{ secrets.ALERT_WEBHOOK_URL }}
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          ALERT_EMAIL_FROM: ${{ secrets.ALERT_EMAIL_FROM }}
+          ALERT_EMAIL_TO: ${{ secrets.ALERT_EMAIL_TO }}
+        run: python fx_tracker.py
+
+      - name: Upload debug artifacts on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fx-failure-debug-${{ github.run_id }}
+          path: |
+            logs/failed_pages/
+            logs/fx_tracker.log
+            logs/alerts.log
+            data/status.json
+          if-no-files-found: ignore
+          retention-days: 30
+
+      - name: Commit updated data and status
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/fx_rates.csv data/fx_rates.json data/status.json data/errors.jsonl logs/alerts.log || true
+          if ! git diff --cached --quiet; then
+            if [ "${{ steps.tracker.outcome }}" = "success" ]; then
+              git commit -m "chore: update FX rates ($(TZ=Asia/Singapore date +%Y-%m-%d))"
+            else
+              git commit -m "chore: record FX extraction failure ($(TZ=Asia/Singapore date +%Y-%m-%d))"
+            fi
+            git pull --rebase --autostash origin main
+            git push
+          else
+            echo "No changes to commit."
+          fi
