@@ -1,0 +1,2 @@
+2026-12-26 10:49:17,422 [INFO] Fetching Maybank rates from https://sslsecure.maybank.com.sg/cgi-bin/mbs/JSPscripts/mbb_rates/fx_rate.jsp
+2026-12-26 10:49:17,901 [INFO] SUCCESS: Skipped duplicate snapshot from Maybank (Effective Date: 26 December 2026); already recorded.
